@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Join Now</title>
+<!-- ============================================ -->
+<!--  SET YOUR TELEGRAM LINK HERE (one place)     -->
+<!-- ============================================ -->
+<script>const TELEGRAM_URL = "https://t.me/YOUR_CHANNEL";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050507;
+    --bg-2: #0b0d12;
+    --glass: rgba(255, 255, 255, 0.055);
+    --glass-edge: rgba(255, 255, 255, 0.12);
+    --blue: #2aabee;
+    --blue-deep: #1b6fff;
+    --cyan: #55c7ff;
+    --text: #eef3f8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(120% 90% at 50% 0%, var(--bg-2) 0%, var(--bg) 60%);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100svh;
+    overflow: hidden;
+    padding: 24px;
+  }
+
+  /* ---------- Ambient background ---------- */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 {
+    width: 55vmax; height: 55vmax;
+    left: -18vmax; top: -22vmax;
+    background: radial-gradient(circle, rgba(27, 111, 255, 0.55), transparent 65%);
+    animation: drift-1 22s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 48vmax; height: 48vmax;
+    right: -16vmax; bottom: -20vmax;
+    background: radial-gradient(circle, rgba(42, 171, 238, 0.45), transparent 65%);
+    animation: drift-2 26s ease-in-out infinite alternate;
+  }
+  @keyframes drift-1 { to { transform: translate(9vmax, 7vmax) scale(1.12); } }
+  @keyframes drift-2 { to { transform: translate(-8vmax, -6vmax) scale(1.08); } }
+
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ---------- Glass card ---------- */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: min(92vw, 560px);
+    padding: clamp(48px, 10vw, 88px) clamp(28px, 7vw, 72px);
+    text-align: center;
+    border-radius: 28px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.085), rgba(255,255,255,0.03) 55%);
+    border: 1px solid var(--glass-edge);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow:
+      0 30px 80px rgba(0, 0, 0, 0.6),
+      0 0 120px rgba(27, 111, 255, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    animation: card-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  }
+  /* top hairline glow */
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: 12%; right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(85, 199, 255, 0.8), transparent);
+  }
+  @keyframes card-in {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ---------- Headline ---------- */
+  h1 {
+    font-size: clamp(2.9rem, 13vw, 5.6rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.05;
+    color: #ffffff;
+    text-shadow:
+      0 0 12px rgba(85, 199, 255, 0.55),
+      0 0 38px rgba(42, 171, 238, 0.45),
+      0 0 90px rgba(27, 111, 255, 0.35);
+    opacity: 0;
+    animation:
+      rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards,
+      glow-breathe 4.5s ease-in-out 1.2s infinite alternate;
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glow-breathe {
+    from {
+      text-shadow:
+        0 0 12px rgba(85, 199, 255, 0.55),
+        0 0 38px rgba(42, 171, 238, 0.45),
+        0 0 90px rgba(27, 111, 255, 0.35);
+    }
+    to {
+      text-shadow:
+        0 0 18px rgba(85, 199, 255, 0.8),
+        0 0 55px rgba(42, 171, 238, 0.6),
+        0 0 120px rgba(27, 111, 255, 0.5);
+    }
+  }
+
+  /* ---------- CTA button ---------- */
+  .cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(36px, 8vw, 52px);
+    padding: 18px 38px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--cyan), var(--blue) 45%, var(--blue-deep));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 10px 30px rgba(42, 171, 238, 0.35),
+      0 0 55px rgba(42, 171, 238, 0.25);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    opacity: 0;
+    animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    will-change: transform;
+  }
+  /* soft pulsing halo */
+  .cta::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    background: radial-gradient(60% 120% at 50% 50%, rgba(85, 199, 255, 0.45), transparent 70%);
+    filter: blur(14px);
+    z-index: -1;
+    animation: halo 3s ease-in-out infinite alternate;
+  }
+  @keyframes halo {
+    from { opacity: 0.55; transform: scale(0.97); }
+    to   { opacity: 1;    transform: scale(1.06); }
+  }
+  .cta:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 16px 40px rgba(42, 171, 238, 0.5),
+      0 0 90px rgba(42, 171, 238, 0.45);
+  }
+  .cta:hover svg { transform: translateX(3px) rotate(-8deg); }
+  .cta:active { transform: translateY(-1px) scale(0.99); }
+  .cta:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+  }
+  .cta svg {
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .orb-1, .orb-2, .cta::after { animation: none; }
+    .card, h1, .cta {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    #particles { display: none; }
+    .cta, .cta svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <main class="card">
+    <h1>JOIN&nbsp;NOW</h1>
+    <a class="cta" id="tg-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Join Telegram channel">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9.04 15.47 8.9 19.2c.4 0 .58-.17.8-.38l1.92-1.84 3.98 2.92c.73.4 1.26.19 1.45-.67l2.64-12.3c.26-1.08-.39-1.5-1.1-1.24L3.6 11.05c-1.05.41-1.03 1-.18 1.26l3.94 1.22 9.15-5.77c.43-.26.83-.12.5.17l-7.97 7.54Z"/>
+      </svg>
+      Join Telegram
+    </a>
+  </main>
+
+<script>
+  // Wire the CTA to the configured link
+  document.getElementById("tg-btn").href = TELEGRAM_URL;
+
+  // ---------- Subtle particle field ----------
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h, dpr, parts;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.width = innerWidth * dpr;
+      h = canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+    }
+
+    function make() {
+      const count = Math.min(70, Math.floor(innerWidth / 14));
+      parts = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: (Math.random() * 1.6 + 0.4) * dpr,
+        s: (Math.random() * 0.25 + 0.08) * dpr,   // upward speed
+        a: Math.random() * Math.PI * 2,           // sway phase
+        o: Math.random() * 0.5 + 0.15             // opacity
+      }));
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.y -= p.s;
+        p.a += 0.004;
+        const x = p.x + Math.sin(p.a) * 18 * dpr;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(120, 195, 255," + p.o + ")";
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    resize(); make(); tick();
+    addEventListener("resize", () => { resize(); make(); });
+  })();
+</script>
+</body>
+</html>
